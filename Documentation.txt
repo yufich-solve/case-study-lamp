@@ -1,0 +1,145 @@
+sudo apt install mc net-tools -y
+
+sudo apt update
+
+sudo apt install apache2 -y
+
+sudo systemctl status ufw
+
+sudo systemctl enable ufw
+
+sudo ufw app list
+
+sudo ufw allow in "Apache"
+
+sudo ufw allow in "OpenSSH"
+
+sudo mkdir /var/www/your_domain
+
+sudo chown -R $USER:$USER /var/www/your_domain
+
+sudo nano /etc/apache2/sites-available/your_domain.conf
+
+<VirtualHost *:80>
+    ServerName your_domain
+    ServerAlias www.your_domain
+    ServerAdmin webmaster@your_ip
+    DocumentRoot /var/www/your_domain
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+sudo a2ensite your_domain
+
+sudo a2dissite 000-default
+
+sudo apache2ctl configtest
+
+sudo systemctl reload apache2
+
+sudo nano /var/www/your_domain/index.html
+
+<html>
+  <head>
+    <title>your_domain website</title>
+  </head>
+  <body>
+    <h1>Hello World!</h1>
+
+    <p>This is the landing page of <strong>your_domain</strong>.</p>
+  </body>
+</html>
+
+sudo apt install mysql-server
+
+sudo mysql
+
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+
+exit
+
+sudo mysql_secure_installation
+
+sudo mysql -u root -p
+
+CREATE USER 'remote_user'@'%' IDENTIFIED BY 'strongpassword';
+
+GRANT ALL PRIVILEGES ON *.* TO 'remote_user'@'%' WITH GRANT OPTION;
+
+FLUSH PRIVILEGES;
+
+exit
+
+cd /etc/mysql/mysql.conf.d/
+
+ls
+
+sudo nano mysqld.cnf
+
+bind-address = 0.0.0.0 or your_ip
+
+sudo ufw allow 3306/tcp
+
+sudo systemctl status mysql
+
+sudo netstat -tulnp | grep 3306
+
+sudo apt install php libapache2-mod-php php-mysql
+
+php -v
+
+sudo nano /etc/apache2/mods-enabled/dir.conf
+
+DirectoryIndex index.php index.html index.cgi index.pl index.xhtml index.htm
+
+sudo apt install php-cli
+
+sudo nano /var/www/your_domain/info.php
+
+<?php
+phpinfo();
+
+sudo apt install php-cli php-curl php-mbstring php-xml php-zip 
+
+sudo mysql -u your_user -p
+
+CREATE DATABASE first_database;
+
+SHOW DATABASES;
+
+CREATE TABLE first_database.finish (
+    item_id INT AUTO_INCREMENT,
+    content VARCHAR(191),
+    PRIMARY KEY(item_id)
+);
+
+INSERT INTO first_database.finish (content) VALUE ("You did a great job");
+
+INSERT INTO first_database.finish (content) VALUE ("I'm proud of you");
+
+INSERT INTO first_database.finish (content) VALUE ("Thank you for coming this far");
+
+INSERT INTO first_database.finish (content) VALUE ("I believed in you");
+
+exit
+
+sudo nano /var/www/your_domain/finish.php
+
+<?php
+$user = "example_user";
+$password = "password";
+$database = "example_database";
+$table = "todo_list";
+
+try {
+  $db = new PDO("mysql:host=your_IP;dbname=$database", $user, $password);
+  echo "<h2>WELL DONE ;) </h2><ol>";
+  foreach($db->query("SELECT content FROM $table") as $row) {
+    echo "<li>" . $row['content'] . "</li>";
+  }
+  echo "</ol>";
+} catch (PDOException $e) {
+    print "Error!: " . $e->getMessage() . "<br/>";
+    die();
+}
+
